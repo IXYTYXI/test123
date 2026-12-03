@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101616">
+  <meta name="description" content="设定你需要的时长，开始倒计时。">
+  <title>倒计时 · 时间刻度</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#countdown">跳到倒计时</a>
+  <header class="site-header frame">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><span class="clock-icon"></span></span>
+      <span>时间刻度</span>
+    </div>
+    <button class="sound-button" id="sound" type="button" aria-pressed="true" aria-label="提示音">
+      <span class="sound-icon" aria-hidden="true"><span></span></span>
+      <span>提示音</span>
+      <span class="switch" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main class="frame" id="countdown" tabindex="-1">
+    <div class="intro">
+      <h1>倒计时</h1>
+      <p>设定一段时长，时间到时提醒你。</p>
+    </div>
+
+    <div class="workspace" data-state="ready">
+      <section class="display-panel" aria-label="剩余时间">
+        <div class="display-header">
+          <span class="display-label">剩余时间</span>
+          <span class="state" id="state" role="status">准备就绪</span>
+        </div>
+
+        <div class="dial">
+          <div class="dial-ticks" aria-hidden="true"></div>
+          <div class="dial-ring" id="dial-ring" aria-hidden="true"></div>
+          <div class="dial-origin" aria-hidden="true"></div>
+          <div class="time" role="timer" aria-label="剩余时间">
+            <div class="digits" id="digits">00:05:00</div>
+            <div class="units" aria-hidden="true"><span>小时</span><span>分钟</span><span>秒</span></div>
+          </div>
+        </div>
+
+        <div class="display-footer" aria-hidden="true">
+          <span>倒计时进度</span>
+          <span class="progress-track"><span id="progress-bar"></span></span>
+          <span class="progress-text" id="progress-text">0%</span>
+        </div>
+      </section>
+
+      <section class="settings-panel" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">设置时长</h2>
+        <form id="duration-form" autocomplete="off" novalidate>
+          <fieldset id="presets">
+            <legend>快捷预设</legend>
+            <div class="presets">
+              <button type="button" data-minutes="5" aria-pressed="true"><span>5</span> 分钟</button>
+              <button type="button" data-minutes="10" aria-pressed="false"><span>10</span> 分钟</button>
+              <button type="button" data-minutes="15" aria-pressed="false"><span>15</span> 分钟</button>
+              <button type="button" data-minutes="25" aria-pressed="false"><span>25</span> 分钟</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="custom" id="custom">
+            <legend>自定义时长</legend>
+            <div class="duration-fields">
+              <label for="hours"><span>小时</span><input id="hours" name="hours" type="number" inputmode="numeric" min="0" max="99" step="1" value="0" autocomplete="off" aria-describedby="duration-error"></label>
+              <label for="minutes"><span>分钟</span><input id="minutes" name="minutes" type="number" inputmode="numeric" min="0" max="59" step="1" value="5" autocomplete="off" aria-describedby="duration-error"></label>
+              <label for="seconds"><span>秒</span><input id="seconds" name="seconds" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" autocomplete="off" aria-describedby="duration-error"></label>
+            </div>
+          </fieldset>
+          <p class="form-error" id="duration-error" aria-live="polite"></p>
+
+          <div class="actions">
+            <button type="submit" class="primary" id="primary">
+              <span class="action-icon" aria-hidden="true"></span>
+              <span id="primary-label">开始倒计时</span>
+            </button>
+            <button type="button" class="reset" id="reset" disabled>
+              <span class="reset-icon" aria-hidden="true"></span>
+              重置
+            </button>
+          </div>
+        </form>
+        <noscript><p class="form-error">请启用 JavaScript 后使用倒计时。</p></noscript>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer frame">
+    <span class="info-icon" aria-hidden="true">i</span>
+    <span>请保持页面打开，以接收倒计时结束提示。</span>
+  </footer>
+</body>
+</html>
